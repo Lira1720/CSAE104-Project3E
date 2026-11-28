@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caba National High School</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SPLASH SCREEN -->
+    <section class="splash" id="splash">
+        <div class="splash-content">
+            <div class="logo">CNHS</div>
+            <h1>Caba National High School</h1>
+            <p>Learn Today, Lead Tomorrow</p>
+            <a href="#home" class="btn">Enter Website</a>
+        </div>
+    </section>
+
+    <!-- HOME PAGE -->
+    <section class="page" id="home">
+        <header>
+            <div class="brand">
+                <div class="small-logo">CNHS</div>
+                <div>
+                    <h2>Caba National High School</h2>
+                    <p>Quality Education for Every Learner</p>
+                </div>
+            </div>
+
+            <div class="header-buttons">
+                <a href="#login" class="btn btn-outline">Login</a>
+                <a href="#register" class="btn">Register</a>
+            </div>
+        </header>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#programs">Programs</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-text">
+                <span class="tag">WELCOME TO OUR SCHOOL</span>
+                <h1>Welcome to <span>Caba National High School</span></h1>
+                <p>
+                    A place where students learn, grow, discover their talents,
+                    and prepare for a brighter future.
+                </p>
+                <a href="#register" class="btn">Get Started</a>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-icon">🎓</div>
+                <h2>Learn. Grow. Succeed.</h2>
+                <p>Building knowledge, character, and skills for tomorrow.</p>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="content-section" id="about">
+            <div class="section-title">
+                <span>GET TO KNOW US</span>
+                <h2>About Our School</h2>
+            </div>
+
+            <div class="about-card">
+                <div class="about-icon">🏫</div>
+                <div>
+                    <h3>Our School</h3>
+                    <p>
+                        Caba National High School aims to provide students with
+                        learning opportunities that develop their knowledge,
+                        skills, and good values. We encourage learners to work
+                        hard, discover their talents, and prepare for their future.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRAMS -->
+        <section class="content-section programs" id="programs">
+            <div class="section-title">
+                <span>LEARN WITH US</span>
+                <h2>Explore Our Programs</h2>
+                <p>Discover opportunities to learn and improve your skills.</p>
+            </div>
+
+            <div class="program-grid">
+                <div class="program-card">
+                    <div class="program-icon">📚</div>
+                    <h3>Academic Learning</h3>
+                    <p>Build your knowledge through lessons and school activities.</p>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">💻</div>
+                    <h3>Technology</h3>
+                    <p>Develop digital skills and learn about technology.</p>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">🏆</div>
+                    <h3>Student Activities</h3>
+                    <p>Discover your talents and learn teamwork and leadership.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact" id="contact">
+            <div>
+                <h2>Be Part of Our School Community</h2>
+                <p>Start your learning journey with us.</p>
+            </div>
+            <a href="#register" class="btn btn-light">Register Now</a>
+        </section>
+
+        <footer>
+            <p>© 2026 Caba National High School. All rights reserved.</p>
+            <p>Learn Today, Lead Tomorrow.</p>
+        </footer>
+    </section>
+
+    <!-- LOGIN FORM -->
+    <section class="form-page" id="login">
+        <div class="form-box">
+            <a href="#home" class="back-link">← Back to Home</a>
+
+            <div class="form-logo">CNHS</div>
+            <h1>Welcome Back!</h1>
+            <p class="form-subtitle">Login to your school account.</p>
+
+            <form action="#login" method="get">
+                <label for="login-email">Email Address</label>
+                <input
+                    type="email"
+                    id="login-email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="login-password">Password</label>
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" class="btn submit-btn">Login</button>
+            </form>
+
+            <p class="switch-text">
+                Don't have an account?
+                <a href="#register">Register here</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- REGISTER FORM -->
+    <section class="form-page" id="register">
+        <div class="form-box">
+            <a href="#home" class="back-link">← Back to Home</a>
+
+            <div class="form-logo">CNHS</div>
+            <h1>Create an Account</h1>
+            <p class="form-subtitle">Register for your school account.</p>
+
+            <form action="#register" method="get">
+                <label for="full-name">Full Name</label>
+                <input
+                    type="text"
+                    id="full-name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="register-email">Email Address</label>
+                <input
+                    type="email"
+                    id="register-email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="register-password">Password</label>
+                <input
+                    type="password"
+                    id="register-password"
+                    placeholder="At least 6 characters"
+                    minlength="6"
+                    required
+                >
+
+                <label for="confirm-password">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirm-password"
+                    placeholder="Enter your password again"
+                    minlength="6"
+                    required
+                >
+
+                <button type="submit" class="btn submit-btn">
+                    Create Account
+                </button>
+            </form>
+
+            <p class="switch-text">
+                Already have an account?
+                <a href="#login">Login here</a>
+            </p>
+        </div>
+    </section>
+
+</body>
+</html>
