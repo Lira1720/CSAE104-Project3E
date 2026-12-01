@@ -1,53 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DMMMSU Campus Notices</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus Notices</title>
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-<div class="container">
+    <!-- HEADER -->
+    <header>
+        <h1>Campus Notices</h1>
 
-    <header class="header">
-        <img src="LOGO.png" class="logo" alt="DMMMSU Logo">
-        <h1>Don Mariano Marcos Memorial State University</h1>
+        <nav aria-label="Main">
+            <ul>
+                <li><a href="#notices">Notices</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#deadlines">Deadlines</a></li>
+                <li><a href="#submit">Post a Notice</a></li>
+            </ul>
+        </nav>
     </header>
 
-    <nav class="navbar">
-        <a href="index.html">HOME</a>
-        <a href="#">ABOUT</a>
-        <a href="#">CONTACT US</a>
-    </nav>
+    <main>
 
-    <main class="content">
-        <h2>CAMPUS NOTICE</h2>
+        <!-- LATEST NOTICES -->
+        <section id="notices">
 
-        <div class="images">
-            <img src="Butterfly.jpg" alt="Image 1">
-            <img src="DragonFly.jpeg" alt="Image 2">
-            <img src="Frog.avif" alt="Image 3">
-        </div>
+            <h2>Latest Notices</h2>
+
+            <article class="notice">
+                <h3>Library Hours Extended</h3>
+                <p>The library stays open until 9 PM during midterm week.</p>
+            </article>
+
+            <article class="notice">
+                <h3>Upcoming School Activities</h3>
+                <p>Students are encouraged to participate in campus activities.</p>
+            </article>
+
+            <article class="notice">
+                <h3>Enrollment Announcement</h3>
+                <p>Please check the enrollment schedule for important dates.</p>
+            </article>
+
+        </section>
+
+        <!-- CAMPUS GALLERY -->
+        <section id="gallery">
+
+            <h2>Campus Gallery</h2>
+
+            <div class="gallery">
+
+                <img src="logo.png" alt="School Event" width="150" height="150">
+
+                <img src="anhs.jpg" alt="School Gate" width="150" height="150">
+
+                <img src="NEWW.jpg" alt="School Activity" width="150" height="150">
+
+            </div>
+
+        </section>
+
+        <!-- UPCOMING DEADLINES -->
+        <section id="deadlines">
+
+            <h2>Upcoming Deadlines</h2>
+
+            <table>
+                <caption>Deadlines This Month</caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Activity</th>
+                        <th scope="col">Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Enrollment Ends</td>
+                        <td>20 January</td>
+                    </tr>
+
+                    <tr>
+                        <td>Programming Contest Registration</td>
+                        <td>25 January</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+        <!-- POST A NOTICE -->
+        <section id="submit">
+
+            <h2>Post a Notice</h2>
+
+            <form action="#" method="post">
+
+                <p>
+                    <label for="title">Title</label>
+                    <input type="text" id="title" name="title"
+                           placeholder="Enter notice title"
+                           required maxlength="100">
+                </p>
+
+                <p>
+                    <label for="category">Category</label>
+                    <select id="category" name="category">
+                        <option value="academic">Academic</option>
+                        <option value="event">Event</option>
+                        <option value="general">General</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="date">Date</label>
+                    <input type="date" id="date" name="date">
+                </p>
+
+                <p>
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message"
+                              rows="4"
+                              placeholder="Write your notice here..."
+                              required></textarea>
+                </p>
+
+                <p>
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter your email" required>
+                </p>
+
+                <button type="submit">Post Notice</button>
+
+            </form>
+
+        </section>
+
     </main>
 
-    <aside class="right">
-        <form>
-            <label for="title">Title</label>
-            <input type="text" id="title" name="title">
-
-            <label for="message">Message</label>
-            <textarea id="message" name="message"></textarea>
-
-            <button type="submit">Post Notice</button>
-        </form>
-    </aside>
-
-    <footer class="footer">
-        <h3>COLLEGE OF COMPUTER SCIENCE</h3>
+    <!-- FOOTER -->
+    <footer>
+        <p>College of Computer Science, DMMMSU-SLUC</p>
     </footer>
-
-</div>
 
 </body>
 </html>
