@@ -9,32 +9,40 @@ function show(id) {
     window.scrollTo(0, 0);
 }
 
-// SPLASH: show homepage after 2 seconds
+// SPLASH SCREEN
 setTimeout(() => {
     show("home");
 }, 2000);
 
-// OPEN LOGIN AND REGISTER
+// GET MESSAGES
+const loginMessage = document.getElementById("loginMessage");
+const registerMessage = document.getElementById("registerMessage");
+
+// OPEN LOGIN
 document.getElementById("loginBtn").addEventListener("click", () => {
-    document.getElementById("loginMessage").textContent = "";
+    loginMessage.textContent = "";
     show("login");
 });
 
+// OPEN REGISTER
 document.getElementById("registerBtn").addEventListener("click", () => {
-    document.getElementById("registerMessage").textContent = "";
+    registerMessage.textContent = "";
     show("register");
 });
 
+// OPEN REGISTER FROM LOGIN
 document.getElementById("openRegister").addEventListener("click", () => {
-    document.getElementById("registerMessage").textContent = "";
+    registerMessage.textContent = "";
     show("register");
 });
 
+// OPEN LOGIN FROM REGISTER
 document.getElementById("registerToLogin").addEventListener("click", () => {
-    document.getElementById("loginMessage").textContent = "";
+    loginMessage.textContent = "";
     show("login");
 });
 
+// BACK TO HOMEPAGE
 document.getElementById("backHomeLogin").addEventListener("click", () => {
     show("home");
 });
@@ -46,13 +54,14 @@ document.getElementById("backHomeRegister").addEventListener("click", () => {
 // GET REGISTERED USERS
 function getUsers() {
     try {
-        return JSON.parse(localStorage.getItem("sfnhsUsers")) || [];
+        const users = JSON.parse(localStorage.getItem("sfnhsUsers"));
+        return Array.isArray(users) ? users : [];
     } catch (error) {
         return [];
     }
 }
 
-// REGISTER
+// REGISTER ACCOUNT
 document.getElementById("registerForm").addEventListener("submit", function (e) {
     e.preventDefault();
 
@@ -60,65 +69,83 @@ document.getElementById("registerForm").addEventListener("submit", function (e) 
     const email = document.getElementById("regEmail").value.trim().toLowerCase();
     const password = document.getElementById("regPassword").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
-    const message = document.getElementById("registerMessage");
 
-    message.style.color = "#b4232d";
+    registerMessage.style.color = "#b4232d";
+
+    if (!name) {
+        registerMessage.textContent = "Please enter your full name.";
+        return;
+    }
 
     if (password.length < 6) {
-        message.textContent = "Password must be at least 6 characters.";
+        registerMessage.textContent =
+            "Password must be at least 6 characters.";
         return;
     }
 
     if (password !== confirmPassword) {
-        message.textContent = "Passwords do not match.";
+        registerMessage.textContent = "Passwords do not match.";
         return;
     }
 
     const users = getUsers();
 
-    if (users.some(user => user.email === email)) {
-        message.textContent = "This email is already registered.";
+    if (users.some((user) => user.email === email)) {
+        registerMessage.textContent =
+            "This email is already registered.";
         return;
     }
 
-    users.push({ name, email, password });
+    users.push({
+        name: name,
+        email: email,
+        password: password
+    });
 
     try {
         localStorage.setItem("sfnhsUsers", JSON.stringify(users));
     } catch (error) {
-        message.textContent = "Unable to save account in this browser.";
+        registerMessage.textContent =
+            "Unable to save your account in this browser.";
         return;
     }
 
-    message.style.color = "green";
-    message.textContent = "Registration successful! Opening login...";
+    registerMessage.style.color = "#16803c";
+    registerMessage.textContent =
+        "Registration successful! Opening login...";
 
     document.getElementById("registerForm").reset();
 
     setTimeout(() => {
         document.getElementById("loginEmail").value = email;
         document.getElementById("loginPassword").value = "";
-        document.getElementById("loginMessage").textContent =
+
+        loginMessage.style.color = "#16803c";
+        loginMessage.textContent =
             "Account created. Please enter your password.";
+
         show("login");
     }, 1000);
 });
 
-// LOGIN: open homepage only if credentials are correct
+// LOGIN ACCOUNT
 document.getElementById("loginForm").addEventListener("submit", function (e) {
     e.preventDefault();
 
-    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const email = document.getElementById("loginEmail")
+        .value.trim().toLowerCase();
+
     const password = document.getElementById("loginPassword").value;
-    const message = document.getElementById("loginMessage");
 
     const user = getUsers().find(
-        account => account.email === email && account.password === password
+        (account) =>
+            account.email === email &&
+            account.password === password
     );
 
     if (!user) {
-        message.style.color = "#b4232d";
-        message.textContent = "Incorrect email or password.";
+        loginMessage.style.color = "#b4232d";
+        loginMessage.textContent = "Incorrect email or password.";
         return;
     }
 
@@ -126,7 +153,7 @@ document.getElementById("loginForm").addEventListener("submit", function (e) {
         "Welcome, " + user.name + "!";
 
     document.getElementById("loginForm").reset();
-    message.textContent = "";
+    loginMessage.textContent = "";
 
     show("home");
 });
@@ -134,25 +161,41 @@ document.getElementById("loginForm").addEventListener("submit", function (e) {
 // LIGHT / DARK MODE
 const themeBtn = document.getElementById("themeBtn");
 
-function updateThemeButton() {
-    themeBtn.textContent = document.body.classList.contains("dark")
-        ? "☀️"
-        : "🌙";
+// LOAD SAVED THEME
+try {
+    if (localStorage.getItem("sfnhsTheme") === "dark") {
+        document.body.classList.add("dark");
+    }
+} catch (error) {
+    // Use the default theme if storage is unavailable.
 }
 
-if (localStorage.getItem("sfnhsTheme") === "dark") {
-    document.body.classList.add("dark");
+// UPDATE THEME ICON
+function updateThemeButton() {
+    const isDark = document.body.classList.contains("dark");
+
+    themeBtn.textContent = isDark ? "☀️" : "🌙";
+
+    themeBtn.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
 }
 
 updateThemeButton();
 
+// TOGGLE THEME
 themeBtn.addEventListener("click", () => {
     document.body.classList.toggle("dark");
 
-    localStorage.setItem(
-        "sfnhsTheme",
-        document.body.classList.contains("dark") ? "dark" : "light"
-    );
+    try {
+        localStorage.setItem(
+            "sfnhsTheme",
+            document.body.classList.contains("dark") ? "dark" : "light"
+        );
+    } catch (error) {
+        // The theme still changes for this session.
+    }
 
     updateThemeButton();
 });
